@@ -456,7 +456,28 @@ const PHOTOS = {
   "galaxy-a56": ["images/galaxy-a56.jpg", "OnionBulb", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SmsnGlxA565gBack2026040501.jpg"],
   "galaxy-a36": ["images/galaxy-a36.jpg", "Captainmorlypogi1959", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A36_5G_2025_(cropped).jpg"],
   "galaxy-a16": ["images/galaxy-a16.jpg", "Captainmorlypogi1959", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A16_5G_2025.jpg"],
-  "iphone-air": ["images/iphone-air.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Space_Black_iPhone_Air.jpg"]
+  "iphone-air": ["images/iphone-air.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Space_Black_iPhone_Air.jpg"],
+  "ipad-pro-13-m5": ["images/ipad-pro-13-m5.jpg", "AzureSaturn", "CC0", "https://commons.wikimedia.org/wiki/File:IPad_Pro_(13-inch,_M5,_Space_Black)_-_Backside.jpg"],
+  "ipad-pro-11-m5": ["images/ipad-pro-11-m5.jpg", "茅野ふたば", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:11-inch_iPad_Pro_M5_with_Apple_Pencil_Pro.jpg"],
+  "ipad-air-13-m3": ["images/ipad-air-13-m3.jpg", "Kyu3a", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:M2_iPad_Air_13inti.jpg"],
+  "ipad-air-11-m3": ["images/ipad-air-11-m3.jpg", "茅野ふたば", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IPad_Air_11-inch_(M3)_backside.jpg"],
+  "ipad-a16": ["images/ipad-a16.jpg", "Wiikiipediia", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ipadtenthgen.jpg"],
+  "ipad-mini": ["images/ipad-mini.jpg", "KK IN HK", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IPad_Mini.png"],
+  "galaxy-tab-s10-ultra": ["images/galaxy-tab-s10-ultra.jpg", "AnVuong1222004 (11)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_S9.png"],
+  "galaxy-tab-s10-fe": ["images/galaxy-tab-s10-fe.jpg", "KA KIT", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Galaxy_Tab.jpg"],
+  "galaxy-tab-a9-plus": ["images/galaxy-tab-a9-plus.jpg", "Saimmx", "CC0", "https://commons.wikimedia.org/wiki/File:20251110_181454_-_Samsung_Galaxy_Tab_A9_Back.jpg"],
+  "macbook-air-13-m4": ["images/macbook-air-13-m4.jpg", "AzureSaturn", "CC0", "https://commons.wikimedia.org/wiki/File:MacBook_Air_(15-inch,_M4,_Silver).jpg"],
+  "macbook-air-15-m4": ["images/macbook-air-15-m4.jpg", "User:KKPCW", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Macbook_Air_15_inch_-_2_(blurred).jpg"],
+  "macbook-pro-14-m5": ["images/macbook-pro-14-m5.jpg", "AzureSaturn", "CC0", "https://commons.wikimedia.org/wiki/File:MacBook_Pro_(14-inch,_M5,_Space_Black).jpg"],
+  "macbook-pro-16": ["images/macbook-pro-16.jpg", "AzureSaturn", "CC0", "https://commons.wikimedia.org/wiki/File:MacBook_Pro_(16-inch,_M4_Pro,_Silver).jpg"],
+  "macbook-air-m2": ["images/macbook-air-m2.jpg", "KKPCW（Kyu3）", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Starlight_model.jpg"],
+  "imac-24-m4": ["images/imac-24-m4.jpg", "Seasider53", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:IMac_M4_2024_2_(cropped).jpg"],
+  "mac-mini-m4": ["images/mac-mini-m4.jpg", "LoMit", "CC0", "https://commons.wikimedia.org/wiki/File:Apple_Mac_Mini_M4.svg"],
+  "galaxy-book5-pro": ["images/galaxy-book5-pro.jpg", "Striker9498", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20230729_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%EB%B6%81_%ED%94%84%EB%A1%9C_360.jpg"],
+  "dell-xps-13": ["images/dell-xps-13.jpg", "AnVuong1222004", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dell_XPS_13_(2018).png"],
+  "asus-zenbook-14": ["images/asus-zenbook-14.jpg", "KKPCW", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:ASUS_ZenBook_Duo_UX481FL.jpg"],
+  "lenovo-yoga-slim-7": ["images/lenovo-yoga-slim-7.jpg", "VulcanSphere", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Lenovo_Yoga_530_Opening_English_Wikipedia.jpg"],
+  "hp-pavilion-15": ["images/hp-pavilion-15.jpg", "Shleiderbmx", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv6000_laptop.jpg"]
 };
 PRODUITS.forEach(p => { const f = PHOTOS[p.id]; if (f && !p.img) { p.img = f[0]; p.credit = f.slice(1); } });
 /* PHOTOS-END */
