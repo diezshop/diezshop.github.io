@@ -87,6 +87,8 @@ function art(type, c = "#3a3b3f") {
   };
   return `<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></linearGradient><linearGradient id="${s}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#4b7cf0"/><stop offset=".55" stop-color="#1c3175"/><stop offset="1" stop-color="#0b1330"/></linearGradient></defs>${(D[type] || D.phone)()}</svg>`;
 }
+const photo = (id, type, color) => { const p = byId(id); return p && p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : art(type, color); };
+const CAT_PHOTO = { iphone: "iphone-17-pro", samsung: "galaxy-s25-ultra", tablettes: "ipad-air-13-m3", ordinateurs: "macbook-air-15-m4", montres: "apple-watch-ultra-3", audio: "airpods-max", coques: "coque-diez-silicone", chargeurs: "chargeur-diez-65w", accessoires: "airtag" };
 const pic = (p, color) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : art(p.type, color || p.colors[0][1]);
 
 /* ---------- Panier ---------- */
@@ -173,20 +175,17 @@ function viewHome() {
           <div><b>48 h</b><span>livraison, offerte dès 49 €</span></div>
         </div>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="disc"></div>
-        <div class="a1">${art("laptop", "#B9CCDD")}</div>
-        <div class="a3">${art("buds", "#F4F4F2")}</div>
-        <div class="a2">${art("phone", p17.colors[0][1])}</div>
-        <div class="chip c1"><b>${esc(p17.name)}</b>dès ${fmt(minPrice(p17))}</div>
-        <div class="chip c2"><b>${esc(i15.name)} reconditionné</b>dès ${fmt(minPrice(i15))}</div>
+      <div class="mosaic">
+        <a class="m1" href="#p-iphone-17-pro-max">${photo("iphone-17-pro-max", "phone", p17.colors[0][1])}<span class="chip"><b>iPhone 17 Pro Max</b>dès ${fmt(minPrice(byId("iphone-17-pro-max")))}</span></a>
+        <a class="m2" href="#p-macbook-pro-14-m5">${photo("macbook-pro-14-m5", "laptop", "#2F3034")}<span class="chip"><b>MacBook Pro M5</b>dès ${fmt(minPrice(byId("macbook-pro-14-m5")))}</span></a>
+        <a class="m3" href="#p-iphone-15">${photo("iphone-15", "phone", "#3A3B3E")}<span class="chip"><b>${esc(i15.name)} reconditionné</b>dès ${fmt(minPrice(i15))}</span></a>
       </div>
     </div>
   </section>
 
   <section class="band"><div class="wrap">
     <div class="sec-head"><div><h2>Tous nos rayons</h2><p>${PRODUITS.length} produits, des smartphones aux câbles.</p></div><a class="link" href="#tout">Voir tout le catalogue</a></div>
-    <div class="catgrid">${CATS.map(c => `<a class="catcard" href="#${c.id}"><div class="pic">${art(c.type, c.type === "buds" || c.type === "charger" ? "#F4F4F2" : c.type === "case" ? "#3B66D6" : c.type === "mouse" ? "#E9ECF1" : "#5A5C61")}</div><b>${esc(c.nom)}</b><span>${PRODUITS.filter(p => p.cat === c.id).length} produits</span></a>`).join("")}</div>
+    <div class="catgrid">${CATS.map(c => `<a class="catcard" href="#${c.id}"><div class="pic">${photo(CAT_PHOTO[c.id], c.type, c.type === "buds" || c.type === "charger" ? "#F4F4F2" : c.type === "case" ? "#3B66D6" : c.type === "mouse" ? "#E9ECF1" : "#5A5C61")}</div><b>${esc(c.nom)}</b><span>${PRODUITS.filter(p => p.cat === c.id).length} produits</span></a>`).join("")}</div>
   </div></section>
 
   <section class="band soft"><div class="wrap">
@@ -208,7 +207,7 @@ function viewHome() {
       <a class="btn" style="margin-top:28px" href="#reconditionne">Comprendre le reconditionné</a>
     </div>
     <div class="ladder-pic">
-      <div class="pic">${art("phone", i16.colors[0][1])}</div>
+      <div class="pic">${photo("iphone-16", "phone", i16.colors[0][1])}</div>
       <div>
         <p style="font-weight:700;margin-bottom:14px">${esc(i16.name)} 128 Go</p>
         <div class="rows">${ladder.map(r => `<div class="row"><span class="lbl">${r.e.nom}</span><span class="val">${fmt(r.v)}</span><span class="bar"><i style="width:${(r.v / top * 100).toFixed(1)}%"></i></span></div>`).join("")}</div>
@@ -225,7 +224,7 @@ function viewHome() {
         <div class="codes">${Object.entries(PROMOS).map(([k, v]) => `<div class="code"><b>${k}</b><span>${v.txt}</span></div>`).join("")}</div>
         <a class="btn light" style="margin-top:24px" href="#bons-plans">Voir les ${noel.length} offres</a>
       </div>
-      <div class="pic">${art("buds", "#ffffff")}</div>
+      <div class="pic">${photo("airpods-pro-3", "buds", "#ffffff")}</div>
     </div>
     <div style="margin-top:28px">${grid(noel.slice(0, 4))}</div>
   </div></section>
@@ -236,7 +235,7 @@ function viewHome() {
   </div></section>
 
   <section class="band"><div class="wrap trade">
-    <div class="pics">${[["phone", "#2A2B2E"], ["galaxy", "#9FAEC0"], ["tablet", "#A9BDD3"]].map(([t, c]) => `<div>${art(t, c)}</div>`).join("")}</div>
+    <div class="pics">${[["iphone-14", "phone", "#2A2B2E"], ["galaxy-s23", "galaxy", "#9FAEC0"], ["ipad-mini", "tablet", "#A9BDD3"]].map(([id, t, c]) => `<div>${photo(id, t, c)}</div>`).join("")}</div>
     <div>
       <h2>Revendez votre ancien appareil.</h2>
       <ol>

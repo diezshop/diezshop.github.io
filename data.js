@@ -477,7 +477,20 @@ const PHOTOS = {
   "dell-xps-13": ["images/dell-xps-13.jpg", "AnVuong1222004", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dell_XPS_13_(2018).png"],
   "asus-zenbook-14": ["images/asus-zenbook-14.jpg", "KKPCW", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:ASUS_ZenBook_Duo_UX481FL.jpg"],
   "lenovo-yoga-slim-7": ["images/lenovo-yoga-slim-7.jpg", "VulcanSphere", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Lenovo_Yoga_530_Opening_English_Wikipedia.jpg"],
-  "hp-pavilion-15": ["images/hp-pavilion-15.jpg", "Shleiderbmx", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv6000_laptop.jpg"]
+  "hp-pavilion-15": ["images/hp-pavilion-15.jpg", "Shleiderbmx", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv6000_laptop.jpg"],
+  "apple-watch-ultra-3": ["images/apple-watch-ultra-3.jpg", "Pangalau", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Apple_Watch_Ultra_2.jpg"],
+  "apple-watch-se-3": ["images/apple-watch-se-3.jpg", "茅野ふたば", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Watch_SE_(2nd_generation).jpg"],
+  "galaxy-watch8": ["images/galaxy-watch8.jpg", "Dinkun Chen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Watch_(4).jpg"],
+  "galaxy-watch-ultra": ["images/galaxy-watch-ultra.jpg", "Silbof", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lg_g_watch_and_galaxy_watch_ultra_2.jpg"],
+  "airpods-pro-3": ["images/airpods-pro-3.jpg", "— aconcagua (talk)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:AirPods_Pro_case.jpg"],
+  "airpods-4-anc": ["images/airpods-4-anc.jpg", "AppleFans 1", "CC0", "https://commons.wikimedia.org/wiki/File:Airpods_4.jpg"],
+  "airpods-4": ["images/airpods-4.jpg", "Hajoon0102", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg"],
+  "airpods-max": ["images/airpods-max.jpg", "Arne Müseler", "CC BY-SA 3.0 de", "https://commons.wikimedia.org/wiki/File:Apple_airpods_max_1.jpg"],
+  "galaxy-buds3-pro": ["images/galaxy-buds3-pro.jpg", "Dinkun Chen", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Buds%2B_(4).jpg"],
+  "galaxy-buds3": ["images/galaxy-buds3.jpg", "Kskhh", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Buds.jpg"],
+  "galaxy-buds-fe": ["images/galaxy-buds-fe.jpg", "Michael", "Public domain", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Buds2_(Docked).png"],
+  "beats-solo-4": ["images/beats-solo-4.jpg", "Raimond Spekking", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Beats_Solo-2786.jpg"],
+  "apple-watch-s11": ["images/apple-watch-s11.jpg", "Dnkography", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:AppleWatch_Series_4_Nike_40mm.jpg"]
 };
 PRODUITS.forEach(p => { const f = PHOTOS[p.id]; if (f && !p.img) { p.img = f[0]; p.credit = f.slice(1); } });
 /* PHOTOS-END */
