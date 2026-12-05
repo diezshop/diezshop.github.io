@@ -128,14 +128,14 @@ const varTxt = l => {
 /* ---------- Morceaux réutilisables ---------- */
 function card(p) {
   const min = minPrice(p), pct = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-  const badge = p.noel && p.old ? `<span class="badge promo">-${pct} %</span>` : p.tag ? `<span class="badge">${esc(p.tag)}</span>` : p.neuf === false ? `<span class="badge recond">Reconditionné</span>` : "";
+  const badge = p.noel && p.old ? `<span class="badge promo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.8 4.2L14 6l-3.3 2.9.9 4.4L8 11l-3.6 2.3.9-4.4L2 6l4.2-.8z" fill="currentColor"/></svg>Noël -${pct} %</span>` : p.tag ? `<span class="badge">${esc(p.tag)}</span>` : p.neuf === false ? `<span class="badge recond">Reconditionné</span>` : "";
   const cond = hasRecond(p) && hasNeuf(p) ? "Neuf ou reconditionné" : hasRecond(p) ? "Reconditionné, garanti 12 mois" : "En stock, expédié sous 24 h";
   return `<article class="card">${badge}
     <div class="pic">${pic(p)}</div>
     <span class="brand">${esc(p.brand)}</span>
     <h3>${esc(p.name)}</h3>
     ${p.colors.length > 1 ? `<div class="dots">${p.colors.slice(0, 6).map(c => `<i style="background:${c[1]}" title="${esc(c[0])}"></i>`).join("")}</div>` : ""}
-    <div class="price">${variable(p) ? `<span class="from">dès</span>` : ""}<b>${fmt(min)}</b>${p.old && min === p.price ? `<s>${fmt(p.old)}</s>` : ""}</div>
+    <div class="price">${variable(p) ? `<span class="from">dès</span>` : ""}<b>${fmt(min)}</b>${p.old && min === p.price ? `<s>${fmt(p.old)}</s><span class="save">-${fmt(p.old - p.price)}</span>` : ""}</div>
     <div class="cond">${cond}</div>
     <a class="cover" href="#p-${p.id}"><span>Voir ${esc(p.name)}</span></a>
   </article>`;
@@ -301,16 +301,17 @@ function drawList() {
   else if (lf.sort === "name") l.sort((a, b) => a.name.localeCompare(b.name, "fr"));
   else l.sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || idx(a) - idx(b));
   $("#count").textContent = `${l.length} produit${l.length > 1 ? "s" : ""}`;
+  setTimeout(reveal, 0);
   box.innerHTML = l.length ? grid(l) : `<div class="empty"><h3>Aucun produit ne correspond</h3><p>Élargissez le prix ou retirez un filtre.</p><button class="btn" data-act="freset">Effacer les filtres</button></div>`;
 }
 
 /* ---------- Fiche produit ---------- */
 let sel = null;
 const ACCESSOIRES = {
-  iphone: ["coque-diez-clear", "verre-trempe-iphone", "chargeur-apple-20w", "cable-usbc-usbc"],
-  samsung: ["coque-diez-galaxy", "verre-trempe-galaxy", "chargeur-samsung-45w", "galaxy-buds3-pro"],
-  ordinateurs: ["housse-macbook", "hub-diez-7en1", "chargeur-diez-65w", "magic-mouse"],
-  tablettes: ["etui-ipad", "apple-pencil-pro", "chargeur-diez-35w", "cable-usbc-usbc"]
+  iphone: ["coque-diez-clear", "verre-trempe-iphone", "chargeur-magsafe", "cable-usbc-usbc"],
+  samsung: ["verre-trempe-galaxy", "chargeur-sans-fil-samsung", "galaxy-buds3-pro", "galaxy-watch8"],
+  ordinateurs: ["hub-diez-7en1", "chargeur-diez-65w", "magic-mouse", "magic-keyboard"],
+  tablettes: ["etui-ipad", "apple-pencil-pro", "chargeur-diez-65w", "cable-usbc-usbc"]
 };
 function viewProduct(p) {
   if (!sel || sel.id !== p.id) sel = { id: p.id, e: etatsOf(p)[0].id, o: 0, c: 0, q: 1 };
@@ -586,14 +587,23 @@ function route() {
   document.querySelectorAll("#catNav a").forEach(a => a.classList.toggle("on", a.dataset.r === navOn));
   const on = $("#catNav a.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   window.scrollTo(0, 0);
+  reveal();
 }
+let io = null;
+function reveal() {
+  const els = app.querySelectorAll(".card,.catcard,.sec-head,.why>div,.ladder-pic,.promo-band,.mosaic a,.steps>div,.trade .pics>div,.brands a,.pdp-pic");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(el => { const i = [...el.parentNode.children].indexOf(el); el.style.transitionDelay = (i % 8) * 55 + "ms"; el.classList.add("rv"); io.observe(el); });
+}
+addEventListener("scroll", () => document.querySelector(".head").classList.toggle("scrolled", scrollY > 8), { passive: true });
 
 /* ---------- Interactions ---------- */
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, v = b.dataset.v;
   const p = sel && byId(sel.id);
-  if (a === "tab") { homeTab = +v; document.querySelectorAll("[data-act=tab]").forEach((x, i) => x.classList.toggle("on", i === homeTab)); $("#bestGrid").innerHTML = grid(bestList()); }
+  if (a === "tab") { homeTab = +v; document.querySelectorAll("[data-act=tab]").forEach((x, i) => x.classList.toggle("on", i === homeTab)); $("#bestGrid").innerHTML = grid(bestList()); reveal(); }
   else if (a === "etat" || a === "opt" || a === "col" || a === "qm" || a === "qp") {
     if (a === "etat") sel.e = v; if (a === "opt") sel.o = +v; if (a === "col") sel.c = +v;
     if (a === "qm") sel.q = Math.max(1, sel.q - 1); if (a === "qp") sel.q = Math.min(9, sel.q + 1);
