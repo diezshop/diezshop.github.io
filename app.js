@@ -170,9 +170,9 @@ function viewHome() {
         <p class="lead">iPhone, Samsung, MacBook, AirPods et tous les accessoires. Chaque appareil est testé, garanti et expédié depuis Nancy.</p>
         <div class="hero-cta"><a class="btn big" href="#iphone">Voir les iPhone</a><a class="btn big ghost" href="#reconditionne">Le reconditionné</a></div>
         <div class="hero-facts">
-          <div><b>-${Math.round((1 - ETATS[3].m) * 100)} %</b><span>jusqu'à, en reconditionné</span></div>
+          <div><b><small>Jusqu'à</small> -30 %</b><span>en reconditionné</span></div>
           <div><b>24 mois</b><span>de garantie sur le neuf</span></div>
-          <div><b>48 h</b><span>livraison, offerte dès 49 €</span></div>
+          <div><b>48 h</b><span>Livraison offerte dès 49 € d'achat</span></div>
         </div>
       </div>
       <div class="mosaic">
@@ -250,7 +250,7 @@ function viewHome() {
   <section class="band soft"><div class="wrap">
     <div class="sec-head"><div><h2>Pourquoi Diez Shop</h2></div></div>
     <div class="why">
-      <div>${icon.shield}<b>Garantie Diez</b><span>24 mois sur le neuf, 12 mois sur le reconditionné. SAV basé à Nancy.</span></div>
+      <div>${icon.shield}<b>Garantie</b><span>24 mois sur le neuf, 12 mois sur le reconditionné. SAV basé à Nancy.</span></div>
       <div>${icon.truck}<b>Livraison rapide</b><span>Expédition sous 24 h, livraison en 48 h, offerte dès 49 €.</span></div>
       <div>${icon.card}<b>Paiement en 4 fois</b><span>Sans frais dès 100 € d'achat. CB et Apple Pay.</span></div>
       <div>${icon.leaf}<b>Plus responsable</b><span>Un appareil reconditionné, c'est un appareil neuf de moins à fabriquer.</span></div>
@@ -358,7 +358,7 @@ function pdpInner(p) {
       <p class="stock">En stock, expédié sous 24 h depuis Nancy</p>
       <ul class="perks">
         <li>${icon.truck}<span>Livraison ${price >= SHOP.livraisonOfferte ? "offerte" : `à ${fmt(SHOP.fraisLivraison)}, offerte dès ${SHOP.livraisonOfferte} €`}, en 48 h</span></li>
-        <li>${icon.shield}<span>Garantie Diez ${cur.garantie}</span></li>
+        <li>${icon.shield}<span>Garantie ${cur.garantie}</span></li>
         <li>${icon.back}<span>30 jours pour changer d'avis, retour gratuit</span></li>
       </ul>
     </div>

@@ -451,3 +451,10 @@ body{background:radial-gradient(1100px 520px at 105% -8%,color-mix(in srgb,#4a7f
 .rv.in{opacity:1;transform:none}
 .card.rv.in:hover{transform:translateY(-5px)}
 @media(prefers-reduced-motion:reduce){.topbar,.badge.promo,.hero::before,.hero::after{animation:none}.rv{opacity:1;transform:none}}
+
+/* Chiffres clés alignés */
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.hero-facts b{white-space:nowrap;line-height:1.15;margin-bottom:4px}
+.hero-facts b small{font-size:.6em;font-weight:700;margin-right:2px}
+.hero-facts span{display:block;line-height:1.35}
+@media(max-width:520px){.hero-facts{gap:12px}.hero-facts b{font-size:20px}.hero-facts span{font-size:12.5px}}
