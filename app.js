@@ -341,7 +341,7 @@ function pdpInner(p) {
   const save = old ? old - price : neufPrice && sel.e !== "neuf" ? neufPrice - price : 0;
   const color = p.colors[sel.c];
   return `<div class="pdp">
-    <div class="pdp-pic">${pic(p, color[1])}</div>
+    <div class="pdp-pic${p.img ? " photo" : ""}">${pic(p, color[1])}</div>
     <div>
       <span class="brand">${esc(p.brand)}</span>
       <h1>${esc(p.name)}</h1>
@@ -541,6 +541,12 @@ function viewContact() {
     </div></div>`;
 }
 
+function viewCredits() {
+  const list = PRODUITS.filter(p => p.img && p.credit);
+  return docPage([["Crédits photos"]], `<h1>Crédits photos</h1><p>Les photos de produits proviennent de Wikimedia Commons et sont utilisées selon leur licence libre. Elles illustrent le modèle vendu ; la couleur et la configuration peuvent varier.</p>
+    <div class="scroll"><table class="credits"><thead><tr><th>Produit</th><th>Auteur</th><th>Licence</th><th>Source</th></tr></thead><tbody>${list.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.credit[0] || "Inconnu")}</td><td>${esc(p.credit[1])}</td><td><a href="${esc(p.credit[2])}">Voir l'original</a></td></tr>`).join("")}</tbody></table></div>`);
+}
+
 /* ---------- Navigation ---------- */
 const NAV_EXTRA = [["bons-plans", "Offres de Noël", "hot"], ["reconditionne", "Reconditionné", ""]];
 $("#catNav").innerHTML = CATS.map(c => `<a href="#${c.id}" data-r="${c.id}">${esc(c.nom)}</a>`).join("") + NAV_EXTRA.map(([h, t, k]) => `<a href="#${h}" data-r="${h}" class="${k}">${t}</a>`).join("");
@@ -573,6 +579,7 @@ function route() {
   else if (h === "mentions-legales") { html = viewLegal(); title = "Mentions légales"; }
   else if (h === "cgv") { html = viewCgv(); title = "CGV"; }
   else if (h === "reconditionne") { html = viewRecond(); title = "Le reconditionné"; }
+  else if (h === "credits") { html = viewCredits(); title = "Crédits photos"; }
   else { html = viewHome(); }
   app.innerHTML = html;
   drawList();

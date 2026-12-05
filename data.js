@@ -433,3 +433,30 @@ const PRODUITS = [
     desc: "Branchez vos écouteurs filaires sur iPhone, iPad ou Galaxy.",
     specs: [["Connecteurs", "USB-C / jack 3,5 mm"], ["Audio", "Haute qualité"], ["Compatible", "iPhone 15+, iPad, Android"], ["Longueur", "11 cm"]] }
 ];
+
+/* PHOTOS-START : photo de chaque produit [fichier, auteur, licence, source]
+   Pour changer une photo, remplace le fichier dans le dossier images. */
+const PHOTOS = {
+  "iphone-17-pro-max": ["images/iphone-17-pro-max.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg"],
+  "iphone-17-pro": ["images/iphone-17-pro.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Silver_iPhone_17_Pro_Max.jpg"],
+  "iphone-17": ["images/iphone-17.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Sage_iPhone_17.jpg"],
+  "iphone-16-pro": ["images/iphone-16-pro.jpg", "Padgriffin", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:IPhone_16_Pro_Max_Desert_Titanium_Rear.png"],
+  "iphone-16": ["images/iphone-16.jpg", "Padgriffin", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:IPhone_16_Ultramarine_Rear.png"],
+  "iphone-16e": ["images/iphone-16e.jpg", "茅野ふたば", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IPhone_16e_black_rear_view.jpg"],
+  "iphone-15": ["images/iphone-15.jpg", "ThePhotoGraphIc", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Back_of_iPhone_15.jpg"],
+  "iphone-14": ["images/iphone-14.jpg", "Hajoon0102", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:IPhone_14_Product_Red.jpg"],
+  "iphone-13": ["images/iphone-13.jpg", "Hajoon0102", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Back_of_the_iPhone_13_Pro.jpg"],
+  "galaxy-s25-ultra": ["images/galaxy-s25-ultra.jpg", "Alvis Jean", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg"],
+  "galaxy-s25-plus": ["images/galaxy-s25-plus.jpg", "Jakub CA", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25%2B.jpg"],
+  "galaxy-s25": ["images/galaxy-s25.jpg", "Jakub CA", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra.jpg"],
+  "galaxy-s25-fe": ["images/galaxy-s25-fe.jpg", "可恩Ke En", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:%E7%AC%AC%E4%B8%80%E6%89%8B%EF%BC%81Samsung_Galaxy_S25%E7%B3%BB%E5%88%97%E6%8B%BF%E5%88%B0%E4%BA%86%EF%BC%9A5%E4%B8%AA%E5%8D%87%E7%BA%A7%EF%BC%81S_Pen%E4%B8%8D%E6%94%AF%E6%8C%81%E8%93%9D%E7%89%99%E4%BA%86%EF%BC%9F_(2160p_50fps_VP9-96kbit_AAC)-00.07.47.789.png"],
+  "galaxy-z-fold7": ["images/galaxy-z-fold7.jpg", "Megapro17", "CC0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Fold7_Main_Screen_(cropped).jpg"],
+  "galaxy-z-flip7": ["images/galaxy-z-flip7.jpg", "Ssu", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Flip7_FE_(2).jpg"],
+  "galaxy-s23": ["images/galaxy-s23.jpg", "PantheraLeo1359531", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra,_512_GB,_Lavender_20230416_HOF00318_RAW-Export_cens.png"],
+  "galaxy-a56": ["images/galaxy-a56.jpg", "OnionBulb", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:SmsnGlxA565gBack2026040501.jpg"],
+  "galaxy-a36": ["images/galaxy-a36.jpg", "Captainmorlypogi1959", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A36_5G_2025_(cropped).jpg"],
+  "galaxy-a16": ["images/galaxy-a16.jpg", "Captainmorlypogi1959", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A16_5G_2025.jpg"],
+  "iphone-air": ["images/iphone-air.jpg", "Ahmad Ali Karim", "CC0", "https://commons.wikimedia.org/wiki/File:Space_Black_iPhone_Air.jpg"]
+};
+PRODUITS.forEach(p => { const f = PHOTOS[p.id]; if (f && !p.img) { p.img = f[0]; p.credit = f.slice(1); } });
+/* PHOTOS-END */
