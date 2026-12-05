@@ -462,3 +462,4 @@ body{background:radial-gradient(1100px 520px at 105% -8%,color-mix(in srgb,#4a7f
 @media(max-width:520px){.hero-facts{grid-template-columns:1fr 1fr;row-gap:18px}.hero-facts .f-liv{grid-column:1/-1}}
 @media(min-width:521px){.hero-facts{grid-template-columns:auto auto auto;justify-content:space-between;gap:20px}.hero-facts b{font-size:22px}}
 @media(min-width:521px){.hero-facts{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:18px 36px}}
+@media(max-width:520px){.hero-facts{align-items:end}}
