@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diez Shop</title>
+<meta name="description" content="Diez Shop : iPhone, Samsung, tablettes, ordinateurs, écouteurs et accessoires, neufs ou reconditionnés. Nancy, France.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <span>Livraison offerte dès 49 €</span>
+  <span>Neuf garanti 24 mois, reconditionné 12 mois</span>
+  <span>30 jours pour changer d'avis</span>
+</div>
+
+<header class="head">
+  <div class="head-in">
+    <a href="#" class="logo" aria-label="Diez Shop, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--blue)"/><path d="M15 9 13 31M25 9l-2 22M10 16h21M9 24h21" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+      <span>Diez<b>Shop</b></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Rechercher un iPhone, un câble, des AirPods…" aria-label="Rechercher">
+    </form>
+    <nav class="tools">
+      <a href="#reprise" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reprise</span></a>
+      <a href="#contact" class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Aide</span></a>
+      <a href="#panier" class="tool cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12H6.2zM9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Panier</span><b id="cartCount">0</b></a>
+    </nav>
+  </div>
+  <nav class="cats" id="catNav" aria-label="Catégories"></nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-trust">
+    <div><b>Livraison offerte</b><span>dès 49 € d'achat, en 48 h</span></div>
+    <div><b>Paiement sécurisé</b><span>CB, Apple Pay, 4 fois sans frais</span></div>
+    <div><b>Garantie Diez</b><span>24 mois neuf, 12 mois reconditionné</span></div>
+    <div><b>Retours gratuits</b><span>30 jours pour changer d'avis</span></div>
+  </div>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a href="#" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--blue)"/><path d="M15 9 13 31M25 9l-2 22M10 16h21M9 24h21" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span>Diez<b>Shop</b></span></a>
+      <p>La tech neuve et reconditionnée, testée et garantie, depuis Nancy.</p>
+      <form class="news" id="newsForm">
+        <label for="newsMail">Recevez les bons plans</label>
+        <div><input id="newsMail" type="email" placeholder="Votre e-mail" required><button class="btn">S'inscrire</button></div>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <h3>Boutique</h3>
+      <ul id="footCats"></ul>
+    </div>
+    <div>
+      <h3>Aide</h3>
+      <ul>
+        <li><a href="#faq">Questions fréquentes</a></li>
+        <li><a href="#livraison">Livraison et retours</a></li>
+        <li><a href="#reconditionne">Le reconditionné</a></li>
+        <li><a href="#reprise">Revendre mon appareil</a></li>
+        <li><a href="#contact">Nous contacter</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Diez Shop</h3>
+      <ul class="contact-list">
+        <li id="fVille"></li>
+        <li><a id="fTel"></a></li>
+        <li><a id="fMail"></a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#mentions-legales">Mentions légales</a></li>
+        <li><a href="#cgv">Conditions générales de vente</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal" id="footLegal"></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
