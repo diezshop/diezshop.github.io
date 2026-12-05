@@ -88,7 +88,7 @@ function art(type, c = "#3a3b3f") {
   return `<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></linearGradient><linearGradient id="${s}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#4b7cf0"/><stop offset=".55" stop-color="#1c3175"/><stop offset="1" stop-color="#0b1330"/></linearGradient></defs>${(D[type] || D.phone)()}</svg>`;
 }
 const photo = (id, type, color) => { const p = byId(id); return p && p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : art(type, color); };
-const CAT_PHOTO = { iphone: "iphone-17-pro", samsung: "galaxy-s25-ultra", tablettes: "ipad-air-13-m3", ordinateurs: "macbook-air-15-m4", montres: "apple-watch-ultra-3", audio: "airpods-max", coques: "coque-diez-silicone", chargeurs: "chargeur-diez-65w", accessoires: "airtag" };
+const CAT_PHOTO = { iphone: "iphone-17-pro", samsung: "galaxy-s25-ultra", tablettes: "ipad-air-13-m3", ordinateurs: "macbook-air-15-m4", montres: "apple-watch-ultra-3", audio: "airpods-max", coques: "coque-diez-clear", chargeurs: "chargeur-diez-65w", accessoires: "airtag" };
 const pic = (p, color) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : art(p.type, color || p.colors[0][1]);
 
 /* ---------- Panier ---------- */
