@@ -172,7 +172,7 @@ function viewHome() {
         <div class="hero-facts">
           <div><b><small>Jusqu'à</small> -30 %</b><span>en reconditionné</span></div>
           <div><b><small>Garantie</small> 24 mois</b><span>sur le neuf</span></div>
-          <div><b><small>Livraison en</small> 48 h</b><span>offerte dès 49 € d'achat</span></div>
+          <div class="f-liv"><b>Livraison en 48 h</b><span>offerte dès 49 € d'achat</span></div>
         </div>
       </div>
       <div class="mosaic">
