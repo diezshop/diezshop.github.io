@@ -171,8 +171,8 @@ function viewHome() {
         <div class="hero-cta"><a class="btn big" href="#iphone">Voir les iPhone</a><a class="btn big ghost" href="#reconditionne">Le reconditionné</a></div>
         <div class="hero-facts">
           <div><b><small>Jusqu'à</small> -30 %</b><span>en reconditionné</span></div>
-          <div><b>24 mois</b><span>de garantie sur le neuf</span></div>
-          <div><b>48 h</b><span>Livraison offerte dès 49 € d'achat</span></div>
+          <div><b><small>Garantie</small> 24 mois</b><span>sur le neuf</span></div>
+          <div><b><small>Livraison en</small> 48 h</b><span>offerte dès 49 € d'achat</span></div>
         </div>
       </div>
       <div class="mosaic">

@@ -458,3 +458,4 @@ body{background:radial-gradient(1100px 520px at 105% -8%,color-mix(in srgb,#4a7f
 .hero-facts b small{font-size:.6em;font-weight:700;margin-right:2px}
 .hero-facts span{display:block;line-height:1.35}
 @media(max-width:520px){.hero-facts{gap:12px}.hero-facts b{font-size:20px}.hero-facts span{font-size:12.5px}}
+@media(max-width:520px){.hero-facts b small{display:block;font-size:12.5px;margin:0 0 2px}}
