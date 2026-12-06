@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diez-Shoes</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="promo" id="promo">Livraison offerte dès 60 € · <a href="#boutique" data-go="promos">Jusqu'à −30 % sur une sélection</a></div>
+<header>
+  <div class="hd">
+    <a class="logo" href="#top" aria-label="Diez-Shoes, accueil"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b2b"/><stop offset="1" stop-color="#c80000"/></linearGradient></defs><g class="speed" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M-14 24h12"/><path d="M-20 34h16"/><path d="M-12 44h9"/></g><g class="tile-g"><rect x="6" y="6" width="52" height="52" rx="14" fill="url(#lg)"/><path class="shine" d="M18 14h28" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><g class="bars" stroke="#fff" stroke-width="6" stroke-linecap="round"><path pathLength="1" d="M27 16 L23 48"/><path pathLength="1" d="M41 16 L37 48"/><path pathLength="1" d="M15 26 H50"/><path pathLength="1" d="M13 38 H48"/></g></g></svg><span class="word">Diez<b>-Shoes</b></span></a>
+    <nav class="menu" aria-label="Rayons">
+      <a href="#boutique" data-go="nouveau">Nouveautés</a>
+      <a href="#boutique" data-go="chaussures">Chaussures</a>
+      <a href="#boutique" data-go="sandales">Sandales &amp; savates</a>
+      <a href="#boutique" data-go="chaussettes">Chaussettes</a>
+      <a href="#boutique" data-go="gants">Gants</a>
+      <a href="#boutique" data-go="casquettes">Casquettes</a>
+      <a href="#marques">Marques</a>
+      <a href="#boutique" data-go="promos" class="sale">Promos</a>
+    </nav>
+    <div class="icons">
+      <label class="srch"><span class="sr">Rechercher</span><input id="q" type="search" placeholder="Rechercher"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></label>
+      <button class="ib" id="favBtn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="fc" hidden>0</span></button>
+      <button class="ib" id="openCart" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cc" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1>Marche à ta façon</h1>
+    <p>Nike, Jordan, Adidas, Converse, Reebok, Under Armour, ASICS, Hugo Boss, Lacoste et d'autres marques, au même endroit. Baskets, savates, chaussettes, gants et casquettes.</p>
+    <p class="heroname" id="heroName">Running · rouge et blanc</p>
+    <div class="ctas"><a class="btn dark" href="#boutique" data-go="chaussures">Acheter</a><a class="btn" href="#boutique" data-go="nouveau">Nouveautés</a></div>
+    <div class="dots" id="heroDots"></div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet">
+      <text class="bighash" x="380" y="470" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="600" fill="none" stroke="var(--ink)" stroke-opacity=".12" stroke-width="4">#</text>
+      <ellipse cx="360" cy="420" rx="230" ry="18" fill="#000" opacity=".16"/>
+      <g class="float"><g id="heroShoe" class="swap"></g></g>
+      <g transform="translate(575 120) rotate(10)"><rect x="-58" y="-24" width="116" height="48" rx="4" fill="var(--red)"/><text text-anchor="middle" y="9" font-family="Anton,Impact,sans-serif" font-size="24" fill="#fff">NOUVEAU</text></g>
+    </svg>
+  </div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+<section class="band drop" aria-labelledby="hd">
+  <div class="wrap dropin">
+    <div><p class="kick">Prochain drop</p><h2 id="hd">Jordan 4 Retro « Black Cat »</h2><p>Sortie en exclusivité membres. Mets une alarme, les pointures partent vite.</p></div>
+    <div class="count" id="countdown"><div><b id="cd-d">0</b>jours</div><div><b id="cd-h">0</b>heures</div><div><b id="cd-m">0</b>min</div><div><b id="cd-s">0</b>sec</div></div>
+  </div>
+</section>
+
+<section class="band" id="marques" aria-labelledby="hm">
+  <div class="wrap">
+    <div class="sechead"><h2 id="hm">Les marques</h2></div>
+    <div class="brandbar" id="brandBar"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="ht">
+  <div class="wrap">
+    <div class="sechead"><h2 id="ht">Tendances du moment</h2><div class="arrows"><button id="prev" aria-label="Précédent">‹</button><button id="next" aria-label="Suivant">›</button></div></div>
+    <div class="rail" id="rail" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="hr">
+  <div class="wrap">
+    <div class="sechead"><h2 id="hr">Acheter par rayon</h2></div>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap duo">
+    <div class="camp"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="campRun"></svg><div><h3>Spécial running</h3><p>ASICS, Nike, Adidas, Under Armour : les meilleures paires pour courir plus loin.</p><a class="btn light" href="#boutique" data-go="running">Voir le running</a></div></div>
+    <div class="camp"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="campSlide"></svg><div><h3>Saison des savates</h3><p>Claquettes et tongs Nike, Adidas, Jordan, Lacoste, Hugo Boss et plus.</p><a class="btn light" href="#boutique" data-go="sandales">Voir les savates</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="boutique" aria-labelledby="hs" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sechead"><h2 id="hs">Tous les articles</h2></div>
+    <div class="shop">
+      <aside class="filters" id="filters" aria-label="Filtres">
+        <div class="fg"><h4>Rayon</h4><div id="fCat"></div></div>
+        <div class="fg"><h4>Genre</h4><div id="fGen"></div></div>
+        <div class="fg"><h4>Marque</h4><div id="fBrand"></div></div>
+        <div class="fg"><h4>Pointure</h4><div class="szs" id="fSize"></div></div>
+        <div class="fg"><h4>Prix maximum : <span id="pv"></span></h4><label for="pmax" class="sr">Prix maximum</label><input type="range" id="pmax" min="10" max="230" step="5" value="230"></div>
+        <div class="fg"><label><input type="checkbox" id="fPromo"> En promotion</label><label><input type="checkbox" id="fFav"> Mes favoris</label></div>
+        <button class="btn" id="clear" style="width:100%;margin-top:14px">Effacer les filtres</button>
+      </aside>
+      <div>
+        <div class="topbar">
+          <div class="chips" id="active"></div>
+          <div style="display:flex;gap:8px;margin-left:auto">
+            <button class="btn fbtn" id="fToggle" aria-expanded="false" style="min-height:44px">Filtres</button>
+            <label for="sort" class="sr">Trier par</label>
+            <select id="sort"><option value="pop">Trier : pertinence</option><option value="new">Nouveautés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>
+          </div>
+        </div>
+        <p id="count" style="color:var(--mute);margin:0 0 16px" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <div class="more"><button class="btn" id="moreBtn">Voir plus d'articles</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band member">
+  <div><h2>Deviens membre Diez</h2><p style="font-size:18px;max-width:30em;color:#ccc">Inscription gratuite. Profite des avantages dès ta première commande.</p><a class="btn light" href="#news">Je m'inscris</a></div>
+  <ul>
+    <li><b>−10 % sur ta première commande</b>Avec le code de bienvenue envoyé par e-mail.</li>
+    <li><b>Accès anticipé aux sorties</b>Jordan, Dunk, Samba : sois prévenu avant tout le monde.</li>
+    <li><b>Livraison offerte sans minimum</b>Pour les membres, toute l'année.</li>
+  </ul>
+</section>
+
+<section class="band perks">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3>Livraison en 2 à 4 jours</h3><p>Offerte dès 60 €, sinon 4,99 €.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/></svg><h3>Retours gratuits 30 jours</h3><p>Pas la bonne pointure ? On l'échange.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>100 % authentique</h3><p>Paires neuves en boîte d'origine.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><h3>Paiement en 3 fois</h3><p>Sans frais à partir de 100 €.</p></div>
+  </div>
+</section>
+
+<section class="band" id="tailles" style="background:var(--card)" aria-labelledby="hg">
+  <div class="wrap guide">
+    <div>
+      <h2 id="hg">Guide des tailles</h2>
+      <p>Mesure ton pied le soir, talon contre un mur, jusqu'au bout du plus long orteil, puis ajoute 0,5 cm. ASICS et Nike taillent souvent petit ; Converse plutôt grand (prends une demi-pointure en dessous).</p>
+      <p><b>Chaussettes :</b> S 34–38 · M 38–42 · L 42–46 · XL 46–50<br><b>Gants (tour de main) :</b> S 17–19 cm · M 19–21 cm · L 21–23 cm · XL 23–25 cm<br><b>Casquettes :</b> taille unique réglable, 54 à 60 cm</p>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Pied</th><th>EU</th><th>UK</th><th>US homme</th><th>US femme</th></tr></thead><tbody id="sizeTable"></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="news">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top" style="color:#fff"><img src="images/logo.svg" alt="" width="44" height="44"><span class="word">Diez<b>-Shoes</b></span></a><p>Chaussures, savates, chaussettes, gants et casquettes multimarques.</p><form class="nl" id="nl"><label for="mail" class="sr">E-mail</label><input id="mail" type="email" required placeholder="Ton e-mail pour les sorties"><button class="btn light" type="submit">S'inscrire</button></form></div>
+      <div><h4>Rayons</h4><ul><li><a href="#boutique" data-go="chaussures">Chaussures</a></li><li><a href="#boutique" data-go="sandales">Sandales &amp; savates</a></li><li><a href="#boutique" data-go="chaussettes">Chaussettes</a></li><li><a href="#boutique" data-go="gants">Gants</a></li><li><a href="#boutique" data-go="casquettes">Casquettes</a></li></ul></div>
+      <div><h4>Marques</h4><ul id="footBrands"></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="#tailles">Guide des tailles</a></li><li><a href="#top">Livraison</a></li><li><a href="#top">Retours et échanges</a></li><li><a href="#top">Suivi de commande</a></li><li><a href="#top">Nous contacter</a></li></ul></div>
+      <div><h4>Le magasin</h4><ul><li>12 rue des Chevaliers</li><li>54000 Nancy, France</li><li><a href="tel:+33694070729">06 94 07 07 29</a></li><li>Lun–sam 10 h–19 h 30</li><li>Dim 11 h–18 h</li></ul></div>
+    </div>
+    <div class="pay"><div style="display:flex;gap:8px;flex-wrap:wrap"><span>Visa</span><span>Mastercard</span><span>CB</span><span>PayPal</span><span>Apple Pay</span><span>3× sans frais</span></div><small>© 2026 Diez-Shoes · Prix et stocks indicatifs. Les marques citées appartiennent à leurs propriétaires.</small></div>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dh"><h2 style="font-size:28px">Panier</h2><button class="x" id="closeCart" aria-label="Fermer">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div id="shipMsg" style="font-size:15px"></div><div class="bar"><i id="shipBar" style="width:0"></i></div>
+    <div style="display:flex;justify-content:space-between;color:var(--mute)"><span>Livraison</span><span id="ship"></span></div>
+    <div class="tot"><span>Total</span><span id="tot"></span></div>
+    <button class="btn dark" id="checkout" style="width:100%">Paiement</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="mbox">
+    <button class="x" id="closeModal" aria-label="Fermer">×</button>
+    <div class="mph" id="mPh"></div>
+    <div>
+      <p id="mMeta" style="margin:0;color:var(--mute)"></p>
+      <h3 id="mName" style="font-family:Inter,sans-serif;text-transform:none;font-weight:700;font-size:26px;margin:4px 0 6px"></h3>
+      <p class="pr" id="mPrice" style="font-size:18px;margin:0"></p>
+      <div class="sw" id="mSw"></div>
+      <p id="mCol" style="margin:6px 0 0;color:var(--mute);font-size:14px"></p>
+      <p style="font-weight:600;margin:18px 0 0">Sélectionne ta taille</p>
+      <div class="msz" id="mSz"></div>
+      <div class="mact"><button class="btn dark" id="mAdd">Ajouter au panier</button><button class="btn" id="mFav">Ajouter aux favoris</button></div>
+      <p id="mDesc" style="margin:18px 0"></p>
+      <details><summary>Livraison et retours gratuits</summary><p style="margin:8px 0 0;color:var(--mute)">Livraison standard offerte dès 60 €, sous 2 à 4 jours ouvrés. Retours et échanges gratuits pendant 30 jours.</p></details>
+      <details><summary>Conseil taille</summary><p style="margin:8px 0 0;color:var(--mute)" id="mFit"></p></details>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/images.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
