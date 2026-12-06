@@ -45,8 +45,8 @@ diez-shoes/
 
 ## Important avant de mettre le site en ligne
 
-- Le site n affiche que les articles qui ont une photo (17 pour l instant). Les articles sans photo sont gardés dans data.js :
-  il n'existe presque pas de photos libres de ces produits). Remplace-les par tes propres photos.
+- Le site n'affiche que les articles qui ont une vraie photo (17 pour l'instant : Nike, Jordan, Adidas).
+  Pour en ajouter, mets la photo dans images/produits/ et ajoute l'article dans js/data.js et js/images.js.
 - Les photos viennent de Wikimedia Commons, sous licence libre. Garde les crédits (fichier `CREDITS.md`
   et la mention sous la photo dans la fiche produit). Ce sont des photos d'amateurs, pas les photos officielles des marques.
 - Les photos officielles de Nike, Adidas, etc. sont protégées. Un revendeur les obtient auprès de la marque
