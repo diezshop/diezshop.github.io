@@ -1,6 +1,9 @@
 # Crédits des photos
 
 Toutes les photos viennent de Wikimedia Commons, sous licence libre.
+Elles ont été retouchées par IA pour un rendu studio : détourage (rembg, modèles IS-Net et BiRefNet), agrandissement x2 (EDSR), fond gris clair et ombre portée, netteté.
+Les licences CC BY-SA s'appliquent aussi aux versions retouchées.
+
 Garde ces crédits si tu mets le site en ligne : les licences CC BY et CC BY-SA demandent de citer l'auteur et la licence.
 
 | Fichier | Article | Auteur / licence | Source |
@@ -43,3 +46,8 @@ Garde ces crédits si tu mets le site en ligne : les licences CC BY et CC BY-SA 
 | images/produits/adidas-nmd-r1.jpg | Adidas NMD_R1 | LeDroider / CC0 | https://commons.wikimedia.org/wiki/File:Adidas_NMD_R1.jpg |
 | images/produits/adidas-superstar.jpg | Adidas Superstar | Yahoo! Blog from Sunnyvale, California, USA / CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Adidas_Superstar_shoes_pair.jpg |
 | images/produits/adidas-adizero-boston-12.jpg | Adidas Adizero Boston 12 | SUNSmania41 / CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg |
+| images/produits/nike-casquette-featherlight.jpg | Nike Casquette Featherlight | Nike / CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pet,_merk_Nike,_geheel_wit_met_zilverkleurig_Nike_logo_op_de_voorkant,_objectnr_86860-7.JPG |
+| images/produits/adidas-casquette-running.jpg | Adidas Casquette Running AEROREADY | Oxyman / CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Adidas_Baseball_cap.JPG |
+| images/produits/adidas-casquette-snapback.jpg | Adidas Casquette Snapback College | Me / CC0 | https://commons.wikimedia.org/wiki/File:Baseball-Cap-c.jpg |
+| images/produits/adidas-casquette-pays-bas.jpg | Adidas Casquette Fédération Pays-Bas | BrokenSphere / CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Adidas_2010_FIFA_World_Cup_Holland_cap.JPG |
+| images/produits/nike-victori-one-noir.jpg | Nike Victori One Noir | Cristygarna / CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nike_Slide.jpg |

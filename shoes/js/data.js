@@ -11,8 +11,6 @@ const CATS=[
 const RAW=[
 ["Air Force 1 '07", "Nike", "chaussures", 119.99, 0, "low", "#ffffff", "#ffffff", "Best-seller", "La basket blanche iconique, cuir pleine fleur."],
 ["Air Max 90", "Nike", "chaussures", 149.99, 0, "low", "#f2f2f2", "#e10600", "", "Amorti Air visible, look rétro running."],
-["Dunk Low Retro", "Nike", "chaussures", 119.99, 0, "low", "#ffffff", "#1a7f4b", "Nouveau", "Panneaux contrastés, semelle plate."],
-["Pegasus", "Nike", "chaussures", 139.99, 0, "run", "#1f3bff", "#d4ff3f", "", "Running quotidien, mousse ReactX."],
 ["Victori One", "Nike", "sandales", 35, 0, "slide", "#111111", "#ffffff", "", "Claquette mousse douce."],
 ["Casquette Dri-FIT Fly", "Nike", "casquettes", 30, 0, "cap", "#ffffff", "#1f3bff", "", "Running, très légère."],
 ["Air Jordan 1 Mid", "Jordan", "chaussures", 129.99, 0, "high", "#ffffff", "#c8102e", "Best-seller", "La montante qui a tout commencé."],
@@ -46,7 +44,12 @@ const RAW=[
 ["Handball Spezial", "Adidas", "chaussures", 110, 0, "low", "#111111", "#ffffff", "Nouveau", "Daim noir, trois bandes blanches, semelle gomme."],
 ["NMD_R1", "Adidas", "chaussures", 150, 0, "run", "#1f2a44", "#e10600", "", "Amorti Boost et blocs EVA au talon."],
 ["Superstar", "Adidas", "chaussures", 100, 0, "low", "#ffffff", "#111111", "Best-seller", "Le célèbre bout coquillage."],
-["Adizero Boston 12", "Adidas", "chaussures", 160, 0, "run", "#ffffff", "#e10600", "", "Running rapide pour l'entraînement et la course."]
+["Adizero Boston 12", "Adidas", "chaussures", 160, 0, "run", "#ffffff", "#e10600", "", "Running rapide pour l'entraînement et la course."],
+["Casquette Featherlight", "Nike", "casquettes", 28, 0, "cap", "#ffffff", "#c0c0c0", "Nouveau", "Légère et respirante, swoosh métal."],
+["Casquette Running AEROREADY", "Adidas", "casquettes", 25, 0, "cap", "#333333", "#cfe3f0", "", "Séchage rapide, bandes réfléchissantes."],
+["Casquette Snapback College", "Adidas", "casquettes", 32, 0, "cap", "#6b1d2a", "#ffffff", "", "Visière plate, fermeture snapback."],
+["Casquette Fédération Pays-Bas", "Adidas", "casquettes", 22, 30, "cap", "#ff8a00", "#ffffff", "Promo", "Orange supporters, logo brodé."],
+["Victori One Noir", "Nike", "sandales", 35, 0, "slide", "#111111", "#ffffff", "", "La claquette Nike en noir et blanc."]
 ];
 const PAL=[['#111111','#ffffff'],['#ffffff','#111111'],['#e10600','#ffffff'],['#1f3bff','#ffffff'],['#c9c4bb','#5b4b3a'],['#1a7f4b','#f4efe3'],['#f4efe3','#e10600'],['#7a7f8c','#d4ff3f']];
 const CN={'#111111':'Noir','#ffffff':'Blanc','#e10600':'Rouge','#1f3bff':'Bleu','#c9c4bb':'Beige','#1a7f4b':'Vert','#f4efe3':'Crème','#7a7f8c':'Gris'};
@@ -95,7 +98,7 @@ const art=(t,a,b)=>`<svg viewBox="0 0 240 140" aria-hidden="true">${shape(t,a,b)
 // --- Vitrine ---
 // Photos de la bannière d'accueil, des rayons, des campagnes et des tendances (par nom d'article)
 const HERO=['Air Max 1','Air Jordan 4 Retro','Air Max Plus','Air Jordan 1 High'];
-const TILE={chaussures:'Air Jordan 5 Retro',sandales:'Victori One',casquettes:'Casquette Dri-FIT Fly'};
+const TILE={chaussures:'Air Jordan 5 Retro',sandales:'Victori One',casquettes:'Casquette Snapback College'};
 const CAMP={run:'Air Max 270',slide:'Adilette Comfort'};
-const RAIL=['Air Max 1','Air Jordan 4 Retro','Samba OG','Air Max 97','Air Jordan 1 High','Cortez','Dunk Low Retro','Handball Spezial','Zoom Vomero 5','Air Jordan 1 Low','Air Max Plus','Superstar'];
+const RAIL=['Air Max 1','Air Jordan 4 Retro','Samba OG','Air Max 97','Air Jordan 1 High','Cortez','Air Huarache','Handball Spezial','Zoom Vomero 5','Air Jordan 1 Low','Air Max Plus','Superstar'];
 // --- fin vitrine ---

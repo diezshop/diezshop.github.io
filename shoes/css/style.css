@@ -238,3 +238,8 @@ summary{font-weight:600;cursor:pointer;min-height:28px}
 .card .ph{aspect-ratio:4/3}
 .card .ph img{aspect-ratio:auto;height:100%}
 @media(max-width:860px){.slides{min-height:0;width:100%}}
+/* Photos studio (fond gris clair) : on montre l'article en entier */
+.tile{background:#f2f2f2!important}
+.tile img{object-fit:contain;object-position:center 38%;padding:6% 6% 22%}
+.camp{background:#f2f2f2}
+.camp img{object-fit:contain;object-position:center 40%;padding:4% 6% 16%}
