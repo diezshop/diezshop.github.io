@@ -16,7 +16,6 @@ const RAW=[
 ["Victori One", "Nike", "sandales", 35, 0, "slide", "#111111", "#ffffff", "", "Claquette mousse douce."],
 ["Casquette Dri-FIT Fly", "Nike", "casquettes", 30, 0, "cap", "#ffffff", "#1f3bff", "", "Running, très légère."],
 ["Air Jordan 1 Mid", "Jordan", "chaussures", 129.99, 0, "high", "#ffffff", "#c8102e", "Best-seller", "La montante qui a tout commencé."],
-["Jordan 4 Retro", "Jordan", "chaussures", 219.99, 0, "high", "#e7e3dc", "#111111", "Nouveau", "Mesh latéral et unité Air visible."],
 ["Air Jordan 1 Low", "Jordan", "chaussures", 139.99, 159.99, "low", "#ffffff", "#3a6ea5", "", "La Jordan 1 en version basse."],
 ["Samba OG", "Adidas", "chaussures", 120, 0, "low", "#ffffff", "#111111", "Best-seller", "Semelle gomme, trois bandes en daim."],
 ["Stan Smith", "Adidas", "chaussures", 110, 0, "low", "#ffffff", "#1a7f4b", "", "Le tennis minimaliste en cuir blanc."],
@@ -25,7 +24,29 @@ const RAW=[
 ["Campus 00s", "Adidas", "chaussures", 120, 0, "low", "#2b2b2b", "#ffffff", "Nouveau", "Daim épais, look skate."],
 ["Adilette Aqua", "Adidas", "sandales", 25, 0, "slide", "#1f3bff", "#ffffff", "Best-seller", "La savate de piscine, séchage rapide."],
 ["Adilette 22", "Adidas", "sandales", 60, 0, "slide", "#e7e3dc", "#e7e3dc", "", "Inspirée des cartes topographiques."],
-["Adilette Comfort", "Adidas", "sandales", 32, 40, "slide", "#111111", "#ffffff", "", "Footbed Cloudfoam très confortable."]
+["Adilette Comfort", "Adidas", "sandales", 32, 40, "slide", "#111111", "#ffffff", "", "Footbed Cloudfoam très confortable."],
+["Air Max 1", "Nike", "chaussures", 149.99, 0, "run", "#ffffff", "#e10600", "Best-seller", "L'originale : la première bulle Air visible."],
+["Air Max 97", "Nike", "chaussures", 189.99, 0, "run", "#c9c4bb", "#e10600", "", "Lignes argent inspirées des trains japonais."],
+["Air Max 95", "Nike", "chaussures", 189.99, 0, "run", "#7a7f8c", "#d4ff3f", "", "Dégradé de gris et touches fluo, un classique."],
+["Air Max Plus", "Nike", "chaussures", 189.99, 0, "run", "#7a7f8c", "#111111", "Nouveau", "La TN : amorti Tuned Air et lignes ondulées."],
+["Air Max 270", "Nike", "chaussures", 159.99, 0, "run", "#1f3bff", "#d4ff3f", "", "La plus grande bulle Air au talon."],
+["Cortez", "Nike", "chaussures", 89.99, 0, "low", "#ffffff", "#e10600", "", "La première running Nike, devenue culte."],
+["Zoom Vomero 5", "Nike", "chaussures", 169.99, 0, "run", "#c9c4bb", "#ffffff", "Nouveau", "Mesh technique et look running des années 2000."],
+["Air Huarache", "Nike", "chaussures", 139.99, 0, "run", "#111111", "#ffffff", "", "Néoprène et coque au talon, très confortable."],
+["Free Run", "Nike", "chaussures", 99.99, 119.99, "run", "#1f3bff", "#c9c4bb", "", "Ultra souple, comme courir pieds nus."],
+["Blazer Mid", "Nike", "chaussures", 99.99, 0, "high", "#1f3bff", "#ffffff", "", "La montante basket vintage en daim."],
+["Air Jordan 1 High", "Jordan", "chaussures", 179.99, 0, "high", "#e10600", "#ffffff", "Best-seller", "La légende de 1985, version montante."],
+["Air Jordan 4 Retro", "Jordan", "chaussures", 219.99, 0, "high", "#ffffff", "#7a7f8c", "Best-seller", "Mesh latéral et Air visible, coloris White Cement."],
+["Air Jordan 4 Retro Seafoam", "Jordan", "chaussures", 219.99, 0, "high", "#ffffff", "#1a7f4b", "Nouveau", "La Jordan 4 en blanc et vert sauge."],
+["Air Jordan 5 Retro", "Jordan", "chaussures", 209.99, 0, "high", "#ffffff", "#1f3bff", "", "Languette réfléchissante et semelle translucide."],
+["Air Jordan 8 Retro", "Jordan", "chaussures", 209.99, 0, "high", "#111111", "#e10600", "", "Sangles croisées et maintien maximal."],
+["Air Jordan 9 Retro", "Jordan", "chaussures", 199.99, 0, "high", "#ffffff", "#1f3bff", "", "Inspirée des voyages de Michael Jordan."],
+["Air Jordan 12 Retro", "Jordan", "chaussures", 209.99, 229.99, "high", "#ffffff", "#111111", "", "Cuir texturé et finitions dorées."],
+["Forum Low", "Adidas", "chaussures", 110, 0, "low", "#ffffff", "#ffffff", "", "La basket de basket de 1984, sangle à la cheville."],
+["Handball Spezial", "Adidas", "chaussures", 110, 0, "low", "#111111", "#ffffff", "Nouveau", "Daim noir, trois bandes blanches, semelle gomme."],
+["NMD_R1", "Adidas", "chaussures", 150, 0, "run", "#1f2a44", "#e10600", "", "Amorti Boost et blocs EVA au talon."],
+["Superstar", "Adidas", "chaussures", 100, 0, "low", "#ffffff", "#111111", "Best-seller", "Le célèbre bout coquillage."],
+["Adizero Boston 12", "Adidas", "chaussures", 160, 0, "run", "#ffffff", "#e10600", "", "Running rapide pour l'entraînement et la course."]
 ];
 const PAL=[['#111111','#ffffff'],['#ffffff','#111111'],['#e10600','#ffffff'],['#1f3bff','#ffffff'],['#c9c4bb','#5b4b3a'],['#1a7f4b','#f4efe3'],['#f4efe3','#e10600'],['#7a7f8c','#d4ff3f']];
 const CN={'#111111':'Noir','#ffffff':'Blanc','#e10600':'Rouge','#1f3bff':'Bleu','#c9c4bb':'Beige','#1a7f4b':'Vert','#f4efe3':'Crème','#7a7f8c':'Gris'};
@@ -73,8 +94,8 @@ function shape(t,a,b){
 const art=(t,a,b)=>`<svg viewBox="0 0 240 140" aria-hidden="true">${shape(t,a,b)}</svg>`;
 // --- Vitrine ---
 // Photos de la bannière d'accueil, des rayons, des campagnes et des tendances (par nom d'article)
-const HERO=['Dunk Low Retro','Pegasus','Air Force 1 \'07','Campus 00s'];
-const TILE={chaussures:'Samba OG',sandales:'Victori One',casquettes:'Casquette Dri-FIT Fly'};
-const CAMP={run:'Pegasus',slide:'Adilette Comfort'};
-const RAIL=['Air Jordan 1 Low','Samba OG','Dunk Low Retro','Air Jordan 1 Mid','Stan Smith','Gazelle','Air Force 1 \'07','Pegasus','Campus 00s','Jordan 4 Retro'];
+const HERO=['Air Max 1','Air Jordan 4 Retro','Air Max Plus','Air Jordan 1 High'];
+const TILE={chaussures:'Air Jordan 5 Retro',sandales:'Victori One',casquettes:'Casquette Dri-FIT Fly'};
+const CAMP={run:'Air Max 270',slide:'Adilette Comfort'};
+const RAIL=['Air Max 1','Air Jordan 4 Retro','Samba OG','Air Max 97','Air Jordan 1 High','Cortez','Dunk Low Retro','Handball Spezial','Zoom Vomero 5','Air Jordan 1 Low','Air Max Plus','Superstar'];
 // --- fin vitrine ---

@@ -45,7 +45,7 @@ diez-shoes/
 
 ## Important avant de mettre le site en ligne
 
-- Le site n'affiche que les articles qui ont une vraie photo (17 pour l'instant : Nike, Jordan, Adidas).
+- Le site n'affiche que les articles qui ont une vraie photo (38 modèles Nike, Jordan et Adidas).
   Pour en ajouter, mets la photo dans images/produits/ et ajoute l'article dans js/data.js et js/images.js.
 - Les photos viennent de Wikimedia Commons, sous licence libre. Garde les crédits (fichier `CREDITS.md`
   et la mention sous la photo dans la fiche produit). Ce sont des photos d'amateurs, pas les photos officielles des marques.
