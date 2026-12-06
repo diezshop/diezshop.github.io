@@ -4,20 +4,26 @@ const $=id=>document.getElementById(id);
 // Photos des produits (js/images.js) : si une photo existe, on l'affiche à la place du dessin
 const IMG=window.IMAGES||{};
 P.forEach(p=>{const im=IMG[p.id];if(im){p.img=im;p.v=[p.v[0]]}});
+// Le site n'affiche que les articles qui ont une photo
+const ALL=P.splice(0,P.length);ALL.filter(p=>p.img).forEach(p=>P.push(p));
+const byName=n=>P.find(p=>p.n===n);
+const full=p=>p.n.includes(p.b)?p.n:p.b+' '+p.n;
+const BR=BRANDS.filter(b=>P.some(p=>p.b===b));
 const pic=(p,k)=>p.img?`<img src="${esc(p.img.file)}" alt="${esc(p.b+' '+p.n)}" loading="lazy">`:art(p.t,p.v[k][0],p.v[k][1]);
 
 // Bannière : 3 paires qui défilent
-const SLIDES=[{t:'run',a:'#ffffff',b:'#e10600',l:'Running · blanc et rouge'},{t:'high',a:'#111111',b:'#d4ff3f',l:'Montante · noir et citron'},{t:'low',a:'#1f3bff',b:'#ffffff',l:'Basse · bleu et blanc'}];
+const SLIDES=HERO.map(byName).filter(Boolean);
 let si=0;
-const heroDraw=()=>{const s=SLIDES[si];$('heroShoe').innerHTML=`<g transform="translate(70 90) scale(2.45) rotate(-8 120 70)">${shape(s.t,s.a,s.b)}</g>`;$('heroName').textContent=s.l;$('heroDots').innerHTML=SLIDES.map((x,j)=>`<button data-slide="${j}" aria-pressed="${j===si}" aria-label="Modèle ${j+1}"></button>`).join('')};
-const heroGo=j=>{const g=$('heroShoe');g.classList.add('out');setTimeout(()=>{si=j;heroDraw();g.classList.remove('out')},350)};
+const heroDraw=()=>{const s=SLIDES[si];$('heroSlides').querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===si));$('heroName').textContent=`${full(s)} · ${eur(s.p)}`;$('heroName').dataset.open=s.id;$('heroDots').innerHTML=SLIDES.map((x,j)=>`<button data-slide="${j}" aria-pressed="${j===si}" aria-label="Photo ${j+1}"></button>`).join('')};
+$('heroSlides').innerHTML=SLIDES.map((s,j)=>`<img src="${esc(s.img.file)}" alt="${esc(s.b+' '+s.n)}"${j?' loading="lazy"':''}>`).join('');
+const heroGo=j=>{si=j;heroDraw()};
 heroDraw();
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let heroT=calm?0:setInterval(()=>heroGo((si+1)%SLIDES.length),4500);
 $('heroDots').addEventListener('click',e=>{const b=e.target.closest('[data-slide]');if(!b)return;clearInterval(heroT);heroGo(+b.dataset.slide)});
 
 // Bandeau défilant des marques (doublé pour boucler sans saut)
-$('ticker').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');
+$('ticker').innerHTML=[...BR,...BR,...BR].map(b=>`<span>${esc(b)}</span>`).join('');
 
 // Compte à rebours jusqu'au prochain samedi 10 h
 const drop=new Date();drop.setHours(10,0,0,0);drop.setDate(drop.getDate()+((6-drop.getDay()+7)%7||7));
@@ -25,34 +31,36 @@ const tick=()=>{let s=Math.max(0,Math.floor((drop-new Date())/1000));const d=Mat
 tick();setInterval(tick,1000);
 
 
-$('campRun').innerHTML=`<rect width="600" height="440" fill="#1f3bff"/><path d="M0 330 L600 250 L600 440 L0 440Z" fill="#1630d6"/><g transform="translate(120 60) scale(1.7) rotate(-12 120 70)">${shape('run','#d4ff3f','#111111')}</g><rect width="600" height="440" fill="url(#shadeR)"/><defs><linearGradient id="shadeR" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>`;
-$('campSlide').innerHTML=`<rect width="600" height="440" fill="#e86a2c"/><circle cx="470" cy="90" r="64" fill="#ffc94a"/><path d="M0 300 Q300 260 600 300 L600 440 L0 440Z" fill="#c7531c"/><g transform="translate(150 40) scale(1.6) rotate(8 120 70)">${shape('slide','#111111','#ffffff')}</g><rect width="600" height="440" fill="url(#shadeS)"/><defs><linearGradient id="shadeS" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>`;
+{const r=byName(CAMP.run),s=byName(CAMP.slide);if(r){$('campRun').src=r.img.file}if(s){$('campSlide').src=s.img.file}}
+
 
 const st={cat:'',gen:[],brand:[],size:'',pmax:230,promo:false,fav:false,q:'',sort:'pop',special:'',limit:12};
 const vsel={};let cart=[],favs=[];
-try{cart=JSON.parse(localStorage.getItem('diez-cart')||'[]');favs=JSON.parse(localStorage.getItem('diez-fav')||'[]')}catch(e){}
+try{cart=JSON.parse(localStorage.getItem('diez-cart2')||'[]');favs=JSON.parse(localStorage.getItem('diez-fav2')||'[]')}catch(e){}
+cart=cart.filter(i=>ALL[i.id]&&ALL[i.id].img);favs=favs.filter(id=>ALL[id]&&ALL[id].img);
 
 const flag=p=>p.o?`<span class="flag red">−${Math.round((1-p.p/p.o)*100)} %</span>`:p.tag?`<span class="flag">${p.tag}</span>`:'';
 const price=p=>p.o?`<span class="r">${eur(p.p)}</span><s>${eur(p.o)}</s>`:eur(p.p);
 const heart=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 function card(p){
  const k=vsel[p.id]||0,c=p.v[k];
- return `<article class="card">${flag(p)}<button class="ph${p.img?' photo':''}" data-open="${p.id}" aria-label="Voir ${esc(p.n)}">${pic(p,k)}</button><button class="heart" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Favori">${heart}</button><div class="sw">${p.v.length>1?p.v.map((x,j)=>`<button data-v="${p.id}:${j}" aria-pressed="${j===k}" aria-label="Couleur ${j+1}" style="background:linear-gradient(135deg,${x[0]} 50%,${x[1]} 50%)"></button>`).join(''):''}</div><div class="nm">${esc(p.b)} ${esc(p.n)}</div><div class="meta">${CATS.find(x=>x.id===p.c).n} · ${p.v.length} couleur${p.v.length>1?'s':''}</div><div class="pr">${price(p)}</div></article>`;
+ return `<article class="card">${flag(p)}<button class="ph${p.img?' photo':''}" data-open="${p.id}" aria-label="Voir ${esc(p.n)}">${pic(p,k)}</button><button class="heart" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="Favori">${heart}</button><div class="sw">${p.v.length>1?p.v.map((x,j)=>`<button data-v="${p.id}:${j}" aria-pressed="${j===k}" aria-label="Couleur ${j+1}" style="background:linear-gradient(135deg,${x[0]} 50%,${x[1]} 50%)"></button>`).join(''):''}</div><div class="nm">${esc(full(p))}</div><div class="meta">${CATS.find(x=>x.id===p.c).n} · ${p.v.length} couleur${p.v.length>1?'s':''}</div><div class="pr">${price(p)}</div></article>`;
 }
 
-$('brandBar').innerHTML=BRANDS.map(b=>`<button class="bw" data-brandgo="${esc(b)}">${esc(b)}</button>`).join('');
-$('footBrands').innerHTML=BRANDS.slice(0,7).map(b=>`<li><a href="#boutique" data-brandgo="${esc(b)}">${esc(b)}</a></li>`).join('');
-$('tiles').innerHTML=CATS.map(c=>`<button class="tile" data-go="${c.id}" style="background:${c.bg};color:#111">${art(c.t,c.c[0],c.c[1])}<span>${c.n}</span><small>${c.d} · ${P.filter(p=>p.c===c.id).length} articles</small></button>`).join('');
-const railItems=[0,4,7,5,2,27,8,1,25,11,9,24].map(i=>P[i]);
+$('brandBar').innerHTML=BR.map(b=>`<button class="bw" data-brandgo="${esc(b)}">${esc(b)}</button>`).join('');
+$('footBrands').innerHTML=BR.map(b=>`<li><a href="#boutique" data-brandgo="${esc(b)}">${esc(b)}</a></li>`).join('');
+const LIVECATS=CATS.filter(c=>P.some(p=>p.c===c.id));
+$('tiles').innerHTML=LIVECATS.map(c=>{const p=byName(TILE[c.id])||P.find(x=>x.c===c.id);return `<button class="tile" data-go="${c.id}"><img src="${esc(p.img.file)}" alt="" loading="lazy"><span>${c.n}</span><small>${c.d} · ${P.filter(x=>x.c===c.id).length} articles</small></button>`}).join('');
+const railItems=RAIL.map(byName).filter(Boolean);
 const drawRail=()=>{$('rail').innerHTML=railItems.map(card).join('')};
 $('prev').onclick=()=>$('rail').scrollBy({left:-$('rail').clientWidth*.8,behavior:'smooth'});
 $('next').onclick=()=>$('rail').scrollBy({left:$('rail').clientWidth*.8,behavior:'smooth'});
 $('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
 
 const opt=(name,id,label)=>`<label><input type="checkbox" data-f="${name}" value="${esc(id)}"> ${esc(label)}</label>`;
-$('fCat').innerHTML=CATS.map(c=>`<label><input type="radio" name="cat" data-f="cat" value="${c.id}"> ${c.n}</label>`).join('')+`<label><input type="radio" name="cat" data-f="cat" value="" checked> Tout</label>`;
+$('fCat').innerHTML=LIVECATS.map(c=>`<label><input type="radio" name="cat" data-f="cat" value="${c.id}"> ${c.n}</label>`).join('')+`<label><input type="radio" name="cat" data-f="cat" value="" checked> Tout</label>`;
 $('fGen').innerHTML=['Homme','Femme','Enfant'].map(g=>opt('gen',g,g)).join('');
-$('fBrand').innerHTML=BRANDS.map(b=>opt('brand',b,b)).join('');
+$('fBrand').innerHTML=BR.map(b=>opt('brand',b,b)).join('');
 $('fSize').innerHTML=SHOE.map(s=>`<button data-sz="${s}" aria-pressed="false">${s}</button>`).join('');
 
 const sizeRows=[[22.5,36,3.5,4.5,5.5],[23,37,4,5,6],[23.5,38,5,6,7],[24,38.5,5.5,6.5,7.5],[24.5,39,6,7,8],[25,40,6.5,7.5,8.5],[25.5,40.5,7,8,9],[26,41,7.5,8.5,9.5],[26.5,42,8,9,10],[27,42.5,8.5,9.5,10.5],[27.5,43,9,10,11],[28,44,9.5,10.5,11.5],[28.5,44.5,10,11,12],[29,45,10.5,11.5,12.5],[29.5,46,11,12,13],[30,47,12,13,14]];
@@ -126,7 +134,7 @@ function toggleFav(id){
 
 let cur=null,cs=null,cv=0;
 function openModal(id){
- cur=P[id];cv=vsel[id]||0;const S=SIZES[cur.c];cs=S.length===1?S[0]:null;
+ cur=ALL[id];cv=vsel[id]||0;const S=SIZES[cur.c];cs=S.length===1?S[0]:null;
  $('mMeta').textContent=`${cur.b} · ${CATS.find(c=>c.id===cur.c).n} · ${cur.g.join(', ')}`;
  $('mName').textContent=cur.n;$('mPrice').innerHTML=price(cur);$('mDesc').textContent=cur.d;
  $('mSz').innerHTML=S.map(s=>`<button data-ms="${s}" aria-pressed="${S.length===1}">${cur.c==='chaussures'||cur.c==='sandales'?'EU ':''}${s}</button>`).join('');
@@ -152,11 +160,11 @@ function closeModal(){$('modal').classList.remove('open');if(!$('drawer').classL
 $('closeModal').onclick=closeModal;
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-function save(){try{localStorage.setItem('diez-cart',JSON.stringify(cart));localStorage.setItem('diez-fav',JSON.stringify(favs))}catch(e){}drawCart()}
+function save(){try{localStorage.setItem('diez-cart2',JSON.stringify(cart));localStorage.setItem('diez-fav2',JSON.stringify(favs))}catch(e){}drawCart()}
 function drawCart(){
- const n=cart.reduce((s,i)=>s+i.q,0),sub=cart.reduce((s,i)=>s+i.q*P[i.id].p,0),ship=sub===0||sub>=60?0:4.99;
+ const n=cart.reduce((s,i)=>s+i.q,0),sub=cart.reduce((s,i)=>s+i.q*ALL[i.id].p,0),ship=sub===0||sub>=60?0:4.99;
  $('cc').textContent=n;$('cc').hidden=!n;$('fc').textContent=favs.length;$('fc').hidden=!favs.length;
- $('items').innerHTML=cart.length?cart.map((i,x)=>{const p=P[i.id],c=p.v[i.v]||p.v[0];return `<div class="it"><div class="ph">${pic(p,p.v[i.v]?i.v:0)}</div><div><strong>${esc(p.b)} ${esc(p.n)}</strong><small>Taille ${esc(i.s)} · ${CN[c[0]]||'Original'}</small><small style="color:var(--ink);font-weight:600">${eur(p.p*i.q)}</small><div class="qty"><button data-q="${x}" data-d="-1" aria-label="Retirer un">−</button><span>${i.q}</span><button data-q="${x}" data-d="1" aria-label="Ajouter un">+</button></div></div></div>`}).join(''):'<div class="empty">Ton panier est vide.<br><br><a class="btn dark" href="#boutique" data-go="chaussures">Découvrir les chaussures</a></div>';
+ $('items').innerHTML=cart.length?cart.map((i,x)=>{const p=ALL[i.id],c=p.v[i.v]||p.v[0];return `<div class="it"><div class="ph">${pic(p,p.v[i.v]?i.v:0)}</div><div><strong>${esc(full(p))}</strong><small>Taille ${esc(i.s)} · ${CN[c[0]]||'Original'}</small><small style="color:var(--ink);font-weight:600">${eur(p.p*i.q)}</small><div class="qty"><button data-q="${x}" data-d="-1" aria-label="Retirer un">−</button><span>${i.q}</span><button data-q="${x}" data-d="1" aria-label="Ajouter un">+</button></div></div></div>`}).join(''):'<div class="empty">Ton panier est vide.<br><br><a class="btn dark" href="#boutique" data-go="chaussures">Découvrir les chaussures</a></div>';
  $('shipMsg').textContent=sub===0?'Livraison offerte dès 60 €.':sub<60?`Plus que ${eur(60-sub)} pour la livraison offerte.`:'Tu bénéficies de la livraison offerte.';
  $('shipBar').style.width=Math.min(100,sub/60*100)+'%';
  $('ship').textContent=ship?eur(ship):'Offerte';$('tot').textContent=eur(sub+ship);$('checkout').disabled=!cart.length;

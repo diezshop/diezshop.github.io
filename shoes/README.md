@@ -45,7 +45,7 @@ diez-shoes/
 
 ## Important avant de mettre le site en ligne
 
-- 36 articles sur 74 ont une vraie photo, les autres gardent un dessin (surtout chaussettes et gants :
+- Le site n affiche que les articles qui ont une photo (17 pour l instant). Les articles sans photo sont gardés dans data.js :
   il n'existe presque pas de photos libres de ces produits). Remplace-les par tes propres photos.
 - Les photos viennent de Wikimedia Commons, sous licence libre. Garde les crédits (fichier `CREDITS.md`
   et la mention sous la photo dans la fiche produit). Ce sont des photos d'amateurs, pas les photos officielles des marques.

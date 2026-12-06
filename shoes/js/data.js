@@ -9,80 +9,23 @@ const CATS=[
 ];
 // nom, marque, rayon, prix, ancien prix, dessin, couleur1, couleur2, badge, description
 const RAW=[
-['Air Force 1 \'07','Nike','chaussures',119.99,0,'low','#ffffff','#ffffff','Best-seller','La basket blanche iconique, cuir pleine fleur.'],
-['Air Max 90','Nike','chaussures',149.99,0,'low','#f2f2f2','#e10600','','Amorti Air visible, look rétro running.'],
-['Dunk Low Retro','Nike','chaussures',119.99,0,'low','#ffffff','#1a7f4b','Nouveau','Panneaux contrastés, semelle plate.'],
-['Pegasus','Nike','chaussures',139.99,0,'run','#1f3bff','#d4ff3f','','Running quotidien, mousse ReactX.'],
-['Air Jordan 1 Mid','Jordan','chaussures',129.99,0,'high','#ffffff','#c8102e','Best-seller','La montante qui a tout commencé.'],
-['Jordan 4 Retro','Jordan','chaussures',219.99,0,'high','#e7e3dc','#111111','Nouveau','Mesh latéral et unité Air visible.'],
-['Air Jordan 1 Low','Jordan','chaussures',139.99,159.99,'low','#ffffff','#3a6ea5','','La Jordan 1 en version basse.'],
-['Samba OG','Adidas','chaussures',120,0,'low','#ffffff','#111111','Best-seller','Semelle gomme, trois bandes en daim.'],
-['Stan Smith','Adidas','chaussures',110,0,'low','#ffffff','#1a7f4b','','Le tennis minimaliste en cuir blanc.'],
-['Gazelle','Adidas','chaussures',110,0,'low','#1f3bff','#ffffff','','Daim souple, profil bas.'],
-['Ultraboost','Adidas','chaussures',190,0,'run','#111111','#ffffff','','Amorti Boost, tige tricotée.'],
-['Campus 00s','Adidas','chaussures',120,0,'low','#2b2b2b','#ffffff','Nouveau','Daim épais, look skate.'],
-['Chuck 70 Hi','Converse','chaussures',95,0,'high','#111111','#f4efe3','','Toile épaisse, semelle vintage crème.'],
-['Chuck Taylor All Star Ox','Converse','chaussures',70,0,'canvas','#c8102e','#ffffff','','La basse en toile de toujours.'],
-['Run Star Hike','Converse','chaussures',115,0,'high','#ffffff','#111111','','Plateforme crantée, tige montante.'],
-['Princess','Reebok','chaussures',100,0,'low','#f6f3ea','#1a7f4b','','Tennis vintage en cuir blanc.'],
-['Classic Leather','Reebok','chaussures',75,99.99,'low','#ffffff','#9aa1b5','','Le classique running des années 80.'],
-['Nano','Reebok','chaussures',150,0,'run','#222833','#e10600','','Pour le training et la salle.'],
-['HOVR Phantom 3','Under Armour','chaussures',150,0,'run','#111111','#d4ff3f','','Running, amorti HOVR.'],
-['Charged Assert 10','Under Armour','chaussures',75,0,'run','#2b2f3a','#e10600','','Petit prix, amorti Charged.'],
-['Curry 11','Under Armour','chaussures',160,0,'high','#ffd21f','#1f3bff','Nouveau','Chaussure de basket légère et réactive.'],
-['Gel-Kayano','ASICS','chaussures',180,0,'run','#ffffff','#1f3bff','','Stabilité et amorti pour longues distances.'],
-['Gel-Nimbus 26','ASICS','chaussures',190,0,'run','#d4ff3f','#111111','Nouveau','Amorti maximal, très doux.'],
-['GT-2000 13','ASICS','chaussures',150,0,'run','#3a6ea5','#ff7a2e','','Polyvalente et stable.'],
-['Gel-1130','ASICS','chaussures',110,0,'run','#ffffff','#9aa1b5','','Look running des années 2000.'],
-['Suede Classic','Puma','chaussures',85,0,'low','#c8102e','#ffffff','','Daim et formstrip.'],
-['Palermo','Puma','chaussures',100,0,'low','#1a7f4b','#f4efe3','','Look terrace, semelle gomme.'],
-['550','New Balance','chaussures',130,0,'low','#ffffff','#1a7f4b','','Basket de basket rétro en cuir.'],
-['2002R','New Balance','chaussures',170,0,'run','#c9c4bb','#7a7f8c','Best-seller','Volume et lignes Y2K.'],
-['Old Skool','Vans','chaussures',80,0,'canvas','#111111','#ffffff','','La Sidestripe en toile et daim.'],
-['Titanium Runner','Hugo Boss','chaussures',229,0,'run','#111111','#c9c4bb','','Running chic en matières mixtes.'],
-['Baskets Clint en cuir','Hugo Boss','chaussures',199,0,'low','#ffffff','#111111','','Basket cuir élégante, logo discret.'],
-['Carnaby Pro','Lacoste','chaussures',120,0,'low','#ffffff','#1a7f4b','','Tennis cuir, crocodile brodé.'],
-['L001','Lacoste','chaussures',105,149,'run','#1f2a44','#ffffff','','Esprit running des années 90.'],
-['Victori One','Nike','sandales',35,0,'slide','#111111','#ffffff','','Claquette mousse douce.'],
-['Calm Slide','Nike','sandales',55,0,'slide','#c9c4bb','#c9c4bb','Nouveau','Savate monobloc en mousse.'],
-['Jumpman Slide','Jordan','sandales',45,0,'slide','#c8102e','#111111','','Bride rembourrée Jumpman.'],
-['Adilette Aqua','Adidas','sandales',25,0,'slide','#1f3bff','#ffffff','Best-seller','La savate de piscine, séchage rapide.'],
-['Adilette 22','Adidas','sandales',60,0,'slide','#e7e3dc','#e7e3dc','','Inspirée des cartes topographiques.'],
-['Adilette Comfort','Adidas','sandales',32,40,'slide','#111111','#ffffff','','Footbed Cloudfoam très confortable.'],
-['Locker IV','Under Armour','sandales',30,0,'slide','#111111','#e10600','','Claquette vestiaire antidérapante.'],
-['Ignite Select','Under Armour','sandales',40,0,'slide','#2b2f3a','#ffffff','','Bride rembourrée, mousse 4D.'],
-['Leadcat 2.0','Puma','sandales',30,0,'slide','#111111','#ffffff','','Claquette logo, bride rembourrée.'],
-['Croco Slide','Lacoste','sandales',50,0,'slide','#1a7f4b','#ffffff','','Croco en relief.'],
-['Claquettes Bay','Hugo Boss','sandales',69,0,'slide','#111111','#c9c4bb','','Logo sur la bride.'],
-['Gel-Lyte Slide','ASICS','sandales',45,0,'slide','#ffffff','#1f3bff','','Bride rembourrée, semelle GEL.'],
-['Tong Classic','Converse','sandales',30,0,'flip','#111111','#ffffff','','Tong légère, semelle mousse.'],
-['Everyday Cushioned ×3','Nike','chaussettes',18,0,'sock','#ffffff','#111111','Best-seller','Lot de 3 paires mi-mollet.'],
-['Everyday Plus No-Show ×6','Nike','chaussettes',22,0,'ankle','#111111','#ffffff','','Invisibles, lot de 6.'],
-['Everyday Crew Jordan ×3','Jordan','chaussettes',20,0,'sock','#111111','#c8102e','','Jumpman tissé, lot de 3.'],
-['Trefoil Crew ×3','Adidas','chaussettes',15,0,'sock','#ffffff','#111111','','Chaussettes Originals, lot de 3.'],
-['Cushioned Sportswear ×6','Adidas','chaussettes',20,0,'ankle','#ffffff','#1f3bff','','Basses, lot de 6.'],
-['Heatgear Crew ×3','Under Armour','chaussettes',18,0,'sock','#2b2f3a','#ffffff','','Respirantes, sèchent vite.'],
-['Run Performance ×2','ASICS','chaussettes',16,0,'ankle','#1f3bff','#d4ff3f','','Running, anti-ampoules.'],
-['Crew Sport ×3','Puma','chaussettes',12,0,'sock','#111111','#ffffff','','Lot de 3, coton.'],
-['Mi-chaussettes coton ×3','Lacoste','chaussettes',25,0,'sock','#1a7f4b','#ffffff','','Croco brodé, lot de 3.'],
-['Chaussettes RS ×2','Hugo Boss','chaussettes',19,0,'sock','#111111','#c9c4bb','','Coton peigné, lot de 2.'],
-['Classic Crew ×3','Reebok','chaussettes',14,0,'sock','#ffffff','#c8102e','','Lot de 3.'],
-['Gants Fleece','Nike','gants',30,0,'glove','#111111','#ffffff','','Polaire chaude, compatibles tactile.'],
-['Gants Accelerate Running','Nike','gants',25,0,'glove','#1f3bff','#d4ff3f','','Légers, bandes réfléchissantes.'],
-['Gants gardien Predator','Adidas','gants',70,0,'glove','#d4ff3f','#111111','Nouveau','Paume latex haute adhérence.'],
-['Gants Essentials','Adidas','gants',22,0,'glove','#2b2f3a','#ffffff','','Gants tricotés pour l\'hiver.'],
-['Gants Training','Under Armour','gants',28,0,'glove','#111111','#e10600','','Musculation, paume renforcée.'],
-['Gants Storm Run','Under Armour','gants',24,35,'glove','#2b2f3a','#d4ff3f','','Running par temps froid.'],
-['Gants Running Lite','ASICS','gants',20,0,'glove','#111111','#1f3bff','','Légers et respirants.'],
-['Casquette Club','Nike','casquettes',25,0,'cap','#111111','#ffffff','Best-seller','Réglable, coton.'],
-['Casquette Dri-FIT Fly','Nike','casquettes',30,0,'cap','#ffffff','#1f3bff','','Running, très légère.'],
-['Casquette Jumpman','Jordan','casquettes',30,0,'cap','#c8102e','#111111','','Jumpman brodé, réglable.'],
-['Casquette Baseball 3 bandes','Adidas','casquettes',22,0,'cap','#1f3bff','#ffffff','','Coton, fermeture réglable.'],
-['Casquette Blitzing','Under Armour','casquettes',28,0,'cap','#2b2f3a','#d4ff3f','','Stretch fit, sport.'],
-['Casquette Sport','Lacoste','casquettes',45,0,'cap','#1a7f4b','#ffffff','','Croco brodé, réglable.'],
-['Casquette logo BOSS','Hugo Boss','casquettes',55,0,'cap','#111111','#c9c4bb','','Sergé de coton, logo brodé.'],
-['Casquette 6 Panel','New Balance','casquettes',25,0,'cap','#9aa1b5','#ffffff','','Coton, logo NB.'],
-['Casquette Woven Patch','Converse','casquettes',20,25,'cap','#f4efe3','#c8102e','','Patch étoile tissé.']
+["Air Force 1 '07", "Nike", "chaussures", 119.99, 0, "low", "#ffffff", "#ffffff", "Best-seller", "La basket blanche iconique, cuir pleine fleur."],
+["Air Max 90", "Nike", "chaussures", 149.99, 0, "low", "#f2f2f2", "#e10600", "", "Amorti Air visible, look rétro running."],
+["Dunk Low Retro", "Nike", "chaussures", 119.99, 0, "low", "#ffffff", "#1a7f4b", "Nouveau", "Panneaux contrastés, semelle plate."],
+["Pegasus", "Nike", "chaussures", 139.99, 0, "run", "#1f3bff", "#d4ff3f", "", "Running quotidien, mousse ReactX."],
+["Victori One", "Nike", "sandales", 35, 0, "slide", "#111111", "#ffffff", "", "Claquette mousse douce."],
+["Casquette Dri-FIT Fly", "Nike", "casquettes", 30, 0, "cap", "#ffffff", "#1f3bff", "", "Running, très légère."],
+["Air Jordan 1 Mid", "Jordan", "chaussures", 129.99, 0, "high", "#ffffff", "#c8102e", "Best-seller", "La montante qui a tout commencé."],
+["Jordan 4 Retro", "Jordan", "chaussures", 219.99, 0, "high", "#e7e3dc", "#111111", "Nouveau", "Mesh latéral et unité Air visible."],
+["Air Jordan 1 Low", "Jordan", "chaussures", 139.99, 159.99, "low", "#ffffff", "#3a6ea5", "", "La Jordan 1 en version basse."],
+["Samba OG", "Adidas", "chaussures", 120, 0, "low", "#ffffff", "#111111", "Best-seller", "Semelle gomme, trois bandes en daim."],
+["Stan Smith", "Adidas", "chaussures", 110, 0, "low", "#ffffff", "#1a7f4b", "", "Le tennis minimaliste en cuir blanc."],
+["Gazelle", "Adidas", "chaussures", 110, 0, "low", "#1f3bff", "#ffffff", "", "Daim souple, profil bas."],
+["Ultraboost", "Adidas", "chaussures", 190, 0, "run", "#111111", "#ffffff", "", "Amorti Boost, tige tricotée."],
+["Campus 00s", "Adidas", "chaussures", 120, 0, "low", "#2b2b2b", "#ffffff", "Nouveau", "Daim épais, look skate."],
+["Adilette Aqua", "Adidas", "sandales", 25, 0, "slide", "#1f3bff", "#ffffff", "Best-seller", "La savate de piscine, séchage rapide."],
+["Adilette 22", "Adidas", "sandales", 60, 0, "slide", "#e7e3dc", "#e7e3dc", "", "Inspirée des cartes topographiques."],
+["Adilette Comfort", "Adidas", "sandales", 32, 40, "slide", "#111111", "#ffffff", "", "Footbed Cloudfoam très confortable."]
 ];
 const PAL=[['#111111','#ffffff'],['#ffffff','#111111'],['#e10600','#ffffff'],['#1f3bff','#ffffff'],['#c9c4bb','#5b4b3a'],['#1a7f4b','#f4efe3'],['#f4efe3','#e10600'],['#7a7f8c','#d4ff3f']];
 const CN={'#111111':'Noir','#ffffff':'Blanc','#e10600':'Rouge','#1f3bff':'Bleu','#c9c4bb':'Beige','#1a7f4b':'Vert','#f4efe3':'Crème','#7a7f8c':'Gris'};
@@ -91,7 +34,7 @@ const P=RAW.map((r,i)=>{
  const g=r[2]==='chaussures'||r[2]==='sandales'?(i%4===0?['Homme','Femme','Enfant']:['Homme','Femme']):['Homme','Femme','Enfant'];
  return {id:i,n:r[0],b:r[1],c:r[2],p:r[3],o:r[4],t:r[5],v,tag:r[8],d:r[9],g,pop:(i*37)%71,run:r[5]==='run'};
 });
-const BRANDS=['Nike','Jordan','Adidas','Converse','Reebok','Under Armour','ASICS','Puma','New Balance','Vans','Hugo Boss','Lacoste'];
+const BRANDS=['Nike','Jordan','Adidas','Under Armour'];
 const SHOE=['36','37','38','39','40','41','42','43','44','45','46','47'];
 const SIZES={chaussures:SHOE,sandales:SHOE,chaussettes:['S','M','L','XL'],gants:['S','M','L','XL'],casquettes:['Unique']};
 const eur=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
@@ -128,3 +71,10 @@ function shape(t,a,b){
  return `<ellipse cx="122" cy="126" rx="80" ry="6" fill="#000" opacity=".1"/><g transform="translate(18 4)">${s}</g>`;
 }
 const art=(t,a,b)=>`<svg viewBox="0 0 240 140" aria-hidden="true">${shape(t,a,b)}</svg>`;
+// --- Vitrine ---
+// Photos de la bannière d'accueil, des rayons, des campagnes et des tendances (par nom d'article)
+const HERO=['Dunk Low Retro','Pegasus','Air Force 1 \'07','Campus 00s'];
+const TILE={chaussures:'Samba OG',sandales:'Victori One',casquettes:'Casquette Dri-FIT Fly'};
+const CAMP={run:'Pegasus',slide:'Adilette Comfort'};
+const RAIL=['Air Jordan 1 Low','Samba OG','Dunk Low Retro','Air Jordan 1 Mid','Stan Smith','Gazelle','Air Force 1 \'07','Pegasus','Campus 00s','Jordan 4 Retro'];
+// --- fin vitrine ---
